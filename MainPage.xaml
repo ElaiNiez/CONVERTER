@@ -1,0 +1,67 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="UNITCONVERTER.MainPage"
+             xmlns:vm="clr-namespace:UNITCONVERTER.ViewModel"
+             BackgroundColor="HotPink">
+
+    <ContentPage.BindingContext>
+        <vm:MainPageViewModel />
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <Grid
+            Padding="20"
+            RowDefinitions="Auto, Auto, Auto"
+            ColumnDefinitions="*,*,*"
+            ColumnSpacing="15"
+            RowSpacing="15">
+
+            <Label
+                Grid.Row="0" Grid.ColumnSpan="3"
+                Text="Unit Converter"
+                FontSize="45"
+                HorizontalOptions="Center"
+                TextColor="White"
+                Margin="0,30,0,20"
+                FontAttributes="Bold"/>
+
+            <!-- Category Buttons -->
+            <CollectionView
+                Grid.Row="1"
+                Grid.ColumnSpan="3"
+                ItemsSource="{Binding Categories}"
+                ItemsLayout="VerticalGrid, 3">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame
+                            BackgroundColor="#FFC4E1"
+                            Padding="10"
+                            CornerRadius="20"
+                            BorderColor="White"
+                            HeightRequest="180">
+
+                            <VerticalStackLayout>
+                                <Image Source="{Binding Icon}"
+                                       HeightRequest="90"
+                                       Aspect="AspectFit"/>
+
+                                <Label Text="{Binding Name}"
+                                       FontSize="18"
+                                       HorizontalOptions="Center"
+                                       TextColor="White"/>
+                            </VerticalStackLayout>
+
+                            <Frame.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:MainPageViewModel}}, Path=OpenCategoryCommand}"
+                                    CommandParameter="{Binding}" />
+                            </Frame.GestureRecognizers>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+    </ScrollView>
+
+</ContentPage>
